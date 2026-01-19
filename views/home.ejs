@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - SimpleWe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="/">Ahmed</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/blog">Blog</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <% if (user) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/users/dashboard">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/users/logout">Logout</a>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/users/login">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/users/register">Register</a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <% if (typeof success_msg !== 'undefined') { %>
+      <div class="alert alert-success"><%= success_msg %></div>
+    <% } %>
+    <% if (typeof error_msg !== 'undefined') { %>
+      <div class="alert alert-danger"><%= error_msg %></div>
+    <% } %>
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <!-- Slider -->
+    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <% if (sliders && sliders.length > 0) { %>
+          <% sliders.forEach((slider, index) => { %>
+            <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+              <img src="<%= slider.image %>" class="d-block w-100" alt="<%= slider.title %>" style="height: 400px; object-fit: cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <h5><%= slider.title %></h5>
+                <p><%= slider.description %></p>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="carousel-item active">
+            <img src="/images/images/slider-1.png" class="d-block w-100" alt="Slide 1" style="height: 400px; object-fit: cover;">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Welcome to SimpleWe</h5>
+              <p>A simple full-stack website.</p>
+            </div>
+          </div>
+        <% } %>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <div class="mt-4">
+      <h2>Welcome to Our Website</h2>
+      <p>This is a simple website built with Node.js, Express, MongoDB, and Bootstrap.</p>
+    </div>
+
+    <!-- About Section -->
+    <div class="mt-5 bg-light p-4 rounded">
+      <h2>About Us</h2>
+      <p>This is a learning project for full-stack web development. We aim to provide a simple yet powerful platform for blogging and content sharing.</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mt-4">
+      <form action="/blog" method="GET" class="d-flex">
+        <input type="text" name="search" class="form-control me-2" placeholder="Search blogs..." value="<%= typeof query !== 'undefined' ? query : '' %>">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+      </form>
+    </div>
+
+    <!-- Calendar Feature -->
+    <div class="mt-4">
+      <h3>Calendar</h3>
+      <div class="card">
+        <div class="card-body">
+          <p>Upcoming events and important dates will be displayed here.</p>
+          <!-- Simple calendar placeholder -->
+          <div class="text-center">
+            <h4><%= new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></h4>
+            <p>Today's Date: <%= new Date().toLocaleDateString() %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Posts -->
+    <div class="mt-4">
+      <h3>Featured Posts</h3>
+      <% if (featuredPosts && featuredPosts.length > 0) { %>
+        <div class="row">
+          <% featuredPosts.forEach(post => { %>
+            <div class="col-md-4 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title"><%= post.title %></h5>
+                  <p class="card-text"><%= post.content.substring(0, 100) %>...</p>
+                  <p class="card-text"><small class="text-muted">By <%= post.author ? post.author.username : 'Unknown' %> on <%= post.date.toDateString() %></small></p>
+                  <a href="/blog" class="btn btn-primary">Read More</a>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p>No featured posts available.</p>
+      <% } %>
+    </div>
+  </div>
+  
+
+
+
+
+  <footer class="bg-light text-center text-lg-start mt-4">
+    <div class="container p-4">
+      <p>&copy; 2026 Developed by Ahmed butt . All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>

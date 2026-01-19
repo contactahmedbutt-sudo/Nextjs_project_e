@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SimpleWe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="/">SimpleWe</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/blog">Blog</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="/users/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/users/logout">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <% if (typeof success_msg !== 'undefined') { %>
+      <div class="alert alert-success"><%= success_msg %></div>
+    <% } %>
+    <% if (typeof error_msg !== 'undefined') { %>
+      <div class="alert alert-danger"><%= error_msg %></div>
+    <% } %>
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <h1>Dashboard</h1>
+    <p>Welcome <%= user.username %></p>
+
+    <h3>Add New Blog Post</h3>
+    <form action="/blog/add" method="POST">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title" required>
+      </div>
+      <div class="mb-3">
+        <label for="content" class="form-label">Content</label>
+        <textarea class="form-control" id="content" name="content" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Add Post</button>
+      
+    </form>
+
+    <h3 class="mt-4">Your Blog Posts</h3>
+    <% if (blogs.length > 0) { %>
+      <ul class="list-group">
+        <% blogs.forEach(blog => { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <h5><%= blog.title %></h5>
+              <small><%= blog.date.toDateString() %></small>
+            </div>
+            <form action="/blog/<%= blog._id %>/delete" method="POST" style="display: inline;">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p>No blog posts yet.</p>
+    <% } %>
+
+    <h3 class="mt-4">Slider Images</h3>
+    <form action="/users/dashboard/upload-slider" method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="sliderImage" class="form-label">Upload Slider Image</label>
+        <input type="file" class="form-control" id="sliderImage" name="sliderImage" required>
+      </div>
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title">
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <input type="text" class="form-control" id="description" name="description">
+      </div>
+      <button type="submit" class="btn btn-primary">Upload Image</button>
+    </form>
+
+    <% if (sliders && sliders.length > 0) { %>
+      <h4 class="mt-4">Current Slider Images</h4>
+      <div class="row">
+        <% sliders.forEach(slider => { %>
+          <div class="col-md-4 mb-3">
+            <div class="card">
+              <img src="<%= slider.image %>" class="card-img-top" alt="<%= slider.title %>">
+              <div class="card-body">
+                <h5 class="card-title"><%= slider.title %></h5>
+                <p class="card-text"><%= slider.description %></p>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+
+  
+  <footer class="bg-light text-center text-lg-start mt-4">
+    <div class="container p-4">
+      <p>&copy; 2026 Developed by Ahmed butt. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>
